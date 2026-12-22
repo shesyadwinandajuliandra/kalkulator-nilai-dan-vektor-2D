@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kalkulator Nilai & Vektor 2D — Tugas 2 Aljabar</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Kalkulator Nilai & Vektor 2D</h1>
+      <p>Implementasi Aljabar Linier di Sistem Informasi Penilaian Akademik</p>
+    </header>
+
+    <!-- 1. Aksioma Ruang Vektor -->
+    <section class="card">
+      <h2>1. Aksioma Ruang Vektor (Validasi Data)</h2>
+      <div class="grid-2">
+        <div>
+          <label>Vektor V1 (x1 = Absensi, y1 = Tugas)</label>
+          <div class="row">
+            <input type="number" id="v1x" value="80" />
+            <input type="number" id="v1y" value="70" />
+          </div>
+        </div>
+        <div>
+          <label>Vektor V2 (x2 = Keaktifan, y2 = UTS/UAS)</label>
+          <div class="row">
+            <input type="number" id="v2x" value="60" />
+            <input type="number" id="v2y" value="90" />
+          </div>
+        </div>
+      </div>
+      <div id="axiom-result" class="output"></div>
+    </section>
+
+    <!-- 2. Kombinasi Linear -->
+    <section class="card">
+      <h2>2. Kombinasi Linear (Skor Gabungan)</h2>
+      <div class="row">
+        <div>
+          <label>Bobot w1 (untuk V1)</label>
+          <input type="number" step="0.1" id="w1" value="0.4" />
+        </div>
+        <div>
+          <label>Bobot w2 (untuk V2)</label>
+          <input type="number" step="0.1" id="w2" value="0.6" />
+        </div>
+      </div>
+      <div id="comb-result" class="output"></div>
+    </section>
+
+    <!-- 3. Basis Ruang Vektor -->
+    <section class="card">
+      <h2>3. Basis Ruang Vektor (Cek Independensi)</h2>
+      <p class="hint">Mengecek determinan matriks 2x2 dari V1 dan V2.</p>
+      <div id="basis-result" class="output"></div>
+    </section>
+
+    <!-- 4. Transformasi Linear -->
+    <section class="card">
+      <h2>4. Transformasi Linear (Skala / Refleksi)</h2>
+      <label>Pilih Matriks Transformasi A (diterapkan ke hasil kombinasi linear):</label>
+      <select id="transform-select">
+        <option value="identity">Identitas [1, 0; 0, 1] — Tanpa Perubahan</option>
+        <option value="scale">Scaling 1.2x [1.2, 0; 0, 1.2] — Bonus Nilai</option>
+        <option value="reflect">Refleksi Sumbu-X [1, 0; 0, -1] — Cermin</option>
+        <option value="shear">Shear X [1, 0.5; 0, 1] — Geser Horizontal</option>
+      </select>
+      <div id="transform-result" class="output"></div>
+      <canvas id="vector-canvas" width="420" height="280"></canvas>
+    </section>
+
+    <!-- 5. Nilai & Vektor Eigen -->
+    <section class="card">
+      <h2>5. Nilai Eigen (&lambda;) & Vektor Eigen</h2>
+      <p class="hint">Preset matriks transformasi diagonal A = [a, 0; 0, d]:</p>
+      <div class="row">
+        <div>
+          <label>a (Skala X)</label>
+          <input type="number" id="eig-a" value="2" />
+        </div>
+        <div>
+          <label>d (Skala Y)</label>
+          <input type="number" id="eig-d" value="3" />
+        </div>
+      </div>
+      <div id="eigen-result" class="output"></div>
+    </section>
+
+    <button id="btn-calc">Hitung Semua</button>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
